@@ -1,4 +1,4 @@
-"""Phinis allocation engine: fixed, auditable rules. No LLM decides money here."""
+"""Axios allocation engine: fixed, auditable rules. No LLM decides money here."""
 from dataclasses import dataclass
 import numpy as np
 

@@ -64,12 +64,12 @@ def markets():
     for col, x in zip(st.columns(len(data)), data):
         col.metric(x["name"], x["value"], f"{x['change']}%")
     st.caption("An index is the average movement of a group of shares. Green means up, red means down.")
-    st.subheader("What Phinis watches")
+    st.subheader("What Axios watches")
     st.table([
-        {"Signal": "Share market falls or rises", "Why you care": "Changes equity value", "Phinis response": "Recheck your safety cushion"},
-        {"Signal": "Prices (inflation)", "Why you care": "Your goal gets costlier", "Phinis response": "Recalculate the monthly amount"},
-        {"Signal": "RBI repo rate", "Why you care": "Can change FD and debt returns", "Phinis response": "Recalculate the projection"},
-        {"Signal": "Tax on your goal item (GST)", "Why you care": "Changes the price", "Phinis response": "Update the target"}])
+        {"Signal": "Share market falls or rises", "Why you care": "Changes equity value", "Axios response": "Recheck your safety cushion"},
+        {"Signal": "Prices (inflation)", "Why you care": "Your goal gets costlier", "Axios response": "Recalculate the monthly amount"},
+        {"Signal": "RBI repo rate", "Why you care": "Can change FD and debt returns", "Axios response": "Recalculate the projection"},
+        {"Signal": "Tax on your goal item (GST)", "Why you care": "Changes the price", "Axios response": "Update the target"}])
 
 
 def reels():

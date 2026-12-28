@@ -8,7 +8,7 @@ import compare
 import extras
 from engine import Goal, SHOCKS, simulate, required_sip, weights, mrate
 
-st.set_page_config(page_title="Phinis", layout="wide")
+st.set_page_config(page_title="Axios", layout="wide")
 extras.style()
 S = st.session_state
 defaults = dict(price=120000, months=24, saved=40000, monthly=3000, infl=5,
@@ -18,7 +18,7 @@ for k, v in defaults.items():
 S.setdefault("ledger", [])
 COL = {"Savings": "#8AA6A3", "Debt": "#1F6F78", "Equity": "#B8860B"}
 rs = lambda x: f"₹{x:,.0f}"
-NOTE = ("**Please note:** nothing here is an officially approved recommendation. Phinis is a prototype "
+NOTE = ("**Please note:** nothing here is an officially approved recommendation. Axios is a prototype "
         "for learning, not SEBI-registered investment advice. Returns are assumed, not promised.")
 
 
@@ -52,7 +52,7 @@ def log(action):
     S.ledger.append(e)
 
 
-st.title("Phinis")
+st.title("Axios")
 page = st.radio("Menu", ["My goal", *extras.PAGES], horizontal=True, label_visibility="collapsed")
 st.divider()
 if page != "My goal":
@@ -99,7 +99,7 @@ with guide:
         ("Monthly amount", "What you can add each month without struggling."),
         ("Loss you can handle", "How much of a fall you could cope with. Choose low if unsure."),
         ("Your income", "Less steady income means less risk is taken."),
-        ("Emergency fund", "Separate money for job loss or illness. Without it, Phinis uses no equity."),
+        ("Emergency fund", "Separate money for job loss or illness. Without it, Axios uses no equity."),
         ("Equity", "Money in company shares. Can rise or fall sharply."),
         ("Debt fund", "Money lent to governments and companies. Usually steadier, not guaranteed."),
         ("Savings account", "Easy to withdraw, grows slowly.")]:
@@ -120,7 +120,7 @@ b.metric("You’ll have, without equity", rs(safe_end), f"{safe_end - g.target:,
 c.metric("Monthly amount needed", rs(need))
 
 choose_tab, plan_tab, odds_tab, test_tab, log_tab = st.tabs(
-    ["Choose your plan", "Phinis auto plan", "Chances", "What if", "My approvals"])
+    ["Choose your plan", "Axios auto plan", "Chances", "What if", "My approvals"])
 sip = S.approved or g.monthly
 plan = replace(g, monthly=sip)
 rows, hist, _ = simulate(plan)
@@ -151,14 +151,14 @@ with plan_tab:
 with odds_tab:
     mine = simulate(plan, paths=3000)[1]
     risky = simulate(plan, paths=3000, all_equity=True)[1]
-    st.info("**How to read this:** both sides save the same amount. The left follows Phinis; "
+    st.info("**How to read this:** both sides save the same amount. The left follows Axios; "
             "the right puts everything in equity.\n\n"
             "**Chance of reaching:** out of 100 possible futures, how many reach your target.\n\n"
             "**Bad case:** only about 5 in 100 futures end with less than this.")
-    for col, name, h in zip(st.columns(2), ["Phinis plan", "Everything in equity"], [mine, risky]):
+    for col, name, h in zip(st.columns(2), ["Axios plan", "Everything in equity"], [mine, risky]):
         col.metric(f"{name}: chance of reaching", f"{(h[-1] >= g.target).mean():.0%}")
         col.metric(f"{name}: bad case (1 in 20)", rs(np.percentile(h[-1], 5)))
-    st.write(f"Your target is **{rs(g.target)}**. In the bad case, Phinis is short by "
+    st.write(f"Your target is **{rs(g.target)}**. In the bad case, Axios is short by "
              f"**{rs(max(g.target - np.percentile(mine[-1], 5), 0))}** and all equity is short by "
              f"**{rs(max(g.target - np.percentile(risky[-1], 5), 0))}**. "
              "Look at how much you miss by, not only how often.")
